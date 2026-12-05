@@ -40,7 +40,6 @@ nixpkgs.lib.nixosSystem {
         ];
 
         # Bootloader & Secure Boot.
-        boot.bootspec.enable = true;
         boot.loader.systemd-boot.enable = lib.mkForce false;
         boot.loader.efi.canTouchEfiVariables = false;
         boot.lanzaboote = {

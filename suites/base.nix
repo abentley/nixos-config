@@ -4,7 +4,6 @@
   config,
   pkgs,
   lib,
-  nixpkgs,
   ...
 }:
 let
@@ -12,9 +11,8 @@ let
   nvim-open = pkgs.callPackage ../packages/nvim-open.nix { };
 in
 {
-  nixpkgs.config.permittedInsecurePackages = ["openssl-3.0.22"];
   programs = {
-    command-not-found.enable = true;
+    # command-not-found requires programs.sqlite, which is absent from github:nixos/nixpkgs flakes
     git.enable = true;
     mtr.enable = true;
     # Install neovim
@@ -62,7 +60,7 @@ in
     ntfs3g
     nvim-open
     nvim-server
-    openssl_3
+    openssl
     opentofu
     pciutils
     pigz
