@@ -17,7 +17,7 @@ profile 3-monitor-handy {
 profile 3-monitor-handy-portable {
   output "BOE NV122WUM-N42 Unknown" mode 1920x1200 position -1280,400 scale 1.5
   output "Dell Inc. DELL U2713HM 7JNY53CIA5JS" mode 2560x1440 position 0,0 scale 1
-  output "ASUSTek COMPUTER INC MB169CK W5LMTF219059" mode 1920x1080 position 2560,1200 scale 1
+  output "ASUSTek COMPUTER INC MB169CK W5LMTF219059" mode 1920x1080 position 2560,1200 scale 1.4
 }
 profile thinky {
   output "BOE 0x07C8 Unknown" mode 3840x2160 position 0,0 scale 2
