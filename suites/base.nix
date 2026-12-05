@@ -4,6 +4,7 @@
   config,
   pkgs,
   lib,
+  nixpkgs,
   ...
 }:
 let
@@ -11,6 +12,7 @@ let
   nvim-open = pkgs.callPackage ../packages/nvim-open.nix { };
 in
 {
+  nixpkgs.config.permittedInsecurePackages = ["openssl-3.0.22"];
   programs = {
     command-not-found.enable = true;
     git.enable = true;
