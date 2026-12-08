@@ -46,7 +46,7 @@ nixpkgs.lib.nixosSystem {
         boot.loader.efi.canTouchEfiVariables = false;
         boot.lanzaboote = {
           enable = true;
-          pkiBundle = "/etc/secureboot";
+          pkiBundle = "/var/lib/sbctl";
         };
 
         # Define the filesystems.
