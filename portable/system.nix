@@ -4,6 +4,7 @@
   nixpkgs,
   home-manager,
   lanzaboote,
+  antigravity-nix,
   ...
 }:
 nixpkgs.lib.nixosSystem {
@@ -14,6 +15,7 @@ nixpkgs.lib.nixosSystem {
     ../suites/base.nix
     ../suites/graphical-computer.nix
     ../suites/audio-production.nix
+    (import ../suites/dev.nix antigravity-nix)
     home-manager.nixosModules.home-manager
     lanzaboote.nixosModules.lanzaboote
 
