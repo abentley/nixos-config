@@ -10,6 +10,19 @@ let
     { config, pkgs, ... }:
     {
       networking.hostName = "hp"; # Define your hostname.
+      # Enable features
+      myFeatures = {
+        grub = {
+          bootMode = "bios";
+          resolution = "1024x768";
+          splashImage = pkgs.fetchurl {
+            url = "https://assets.aaronbentley.com/treemoon-3.png";
+            sha256 = "4d7b02f8e950f8bf5e9b45cf993d8307ad3778980d131e1d8d4cf09aa9fdfd16";
+          };
+        };
+        homeManager.enable = true;
+        flakeSupport.enable = true;
+      };
     }
   );
 in
@@ -23,15 +36,5 @@ nixpkgs.lib.nixosSystem {
     ../features/options.nix # Add the new options file
     home-manager.nixosModules.home-manager
     custom
-    {
-      # Enable features
-      myFeatures = {
-        grub = {
-          bootMode = "bios";
-        };
-        homeManager.enable = true;
-        flakeSupport.enable = true;
-      };
-    }
   ];
 }
