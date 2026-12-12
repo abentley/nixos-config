@@ -52,6 +52,17 @@
         default = null;
         description = "The path to the GRUB splash image. Nullable.";
       };
+      font = lib.mkOption {
+        type = lib.types.nullOr lib.types.path;
+        default = null;
+        description = "The path to the GRUB font file. Nullable.";
+      };
+      fontSize = lib.mkOption {
+        type = lib.types.nullOr lib.types.int;
+        default = null;
+        description = "The GRUB font size in pixels. Nullable.";
+      };
+      useTerminus = lib.mkEnableOption "Use bold Terminus font for GRUB, scaled to resolution.";
     };
 
     homeManager = {
@@ -163,14 +174,53 @@
       ];
     })
 
+    # GRUB feature (common)
+    (lib.mkIf (config.myFeatures.grub.bootMode != null) (
+      let
+        cfg = config.myFeatures.grub;
+        resString =
+          if cfg.resolution != null then
+            cfg.resolution
+          else if cfg.bootMode == "bios" then
+            "1024x768"
+          else
+            "";
+        resMatch = builtins.match "([0-9]+)x([0-9]+).*" resString;
+        resHeight = if resMatch != null then lib.toInt (builtins.elemAt resMatch 1) else null;
+        # Scale proportionally from 16px at 720p (32px at 1440p, 24px at 1080p, 48px at 2160p).
+        calculatedFontSize =
+          if resHeight != null then lib.max 16 ((resHeight * 32) / 1440) else 16;
+        grubFont =
+          if cfg.font != null then
+            cfg.font
+          else if cfg.useTerminus then
+            "${pkgs.terminus_font_ttf}/share/fonts/truetype/TerminusTTF-Bold.ttf"
+          else
+            null;
+        grubFontSize =
+          if cfg.fontSize != null then
+            cfg.fontSize
+          else if cfg.useTerminus then
+            calculatedFontSize
+          else
+            null;
+      in
+      {
+        boot.loader.grub = {
+          enable = true;
+          useOSProber = true;
+          splashImage = cfg.splashImage;
+          font = lib.mkIf (grubFont != null) grubFont;
+          fontSize = lib.mkIf (grubFontSize != null) grubFontSize;
+        };
+      }
+    ))
+
     # GRUB feature (EFI)
     (lib.mkIf (config.myFeatures.grub.bootMode == "efi") {
       boot.loader.grub = {
-        enable = true;
-        useOSProber = true;
         device = lib.mkDefault "nodev";
         efiSupport = true;
-        splashImage = config.myFeatures.grub.splashImage;
         gfxmodeEfi = config.myFeatures.grub.resolution;
       };
       boot.loader.efi.canTouchEfiVariables = true;
@@ -182,10 +232,7 @@
     # GRUB feature (BIOS)
     (lib.mkIf (config.myFeatures.grub.bootMode == "bios") {
       boot.loader.grub = {
-        enable = true;
-        useOSProber = true;
         device = config.myFeatures.grub.device; # Use the configurable device
-        splashImage = config.myFeatures.grub.splashImage;
         gfxmodeBios =
           if config.myFeatures.grub.resolution == null then "1024x768" else config.myFeatures.grub.resolution;
       };

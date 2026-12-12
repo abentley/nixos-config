@@ -63,7 +63,8 @@ let
       myFeatures = {
         grub = {
           bootMode = "efi";
-          resolution = "1280x720x32";
+          resolution = "2560x1440x32";
+          useTerminus = true;
           splashImage = pkgs.fetchurl {
             url = "https://assets.aaronbentley.com/treemoon-3.png";
             sha256 = "4d7b02f8e950f8bf5e9b45cf993d8307ad3778980d131e1d8d4cf09aa9fdfd16";
