@@ -36,7 +36,8 @@ nixpkgs.lib.nixosSystem {
         autoRotation.enable = true;
         grub = {
           bootMode = "efi";
-          resolution = "1280x720x32";
+          resolution = "1920x1080x32";
+          useTerminus = true;
           splashImage = ../teeny/darktrees.png;
         };
         homeManager.enable = true;
