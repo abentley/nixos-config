@@ -16,6 +16,7 @@
     soundfont-fluid
     soundfont-generaluser-gs
     sox
+    wavpack
   ];
   services.pipewire.jack.enable = true;
 }
