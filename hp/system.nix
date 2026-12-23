@@ -65,6 +65,7 @@ nixpkgs.lib.nixosSystem {
     ./hardware-configuration.nix
     ../suites/base.nix
     ../suites/laptop.nix
+    ../suites/optical-drive.nix
     ../features/options.nix # Add the new options file
     home-manager.nixosModules.home-manager
     custom

@@ -99,6 +99,7 @@ nixpkgs.lib.nixosSystem {
     ../suites/base.nix
     ../suites/audio-production.nix
     ../suites/graphical-computer.nix
+    ../suites/optical-drive.nix
     (import ../suites/dev.nix antigravity-nix)
     ../features/options.nix
     home-manager.nixosModules.home-manager

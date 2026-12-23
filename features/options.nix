@@ -188,8 +188,7 @@
         resMatch = builtins.match "([0-9]+)x([0-9]+).*" resString;
         resHeight = if resMatch != null then lib.toInt (builtins.elemAt resMatch 1) else null;
         # Scale proportionally from 16px at 720p (32px at 1440p, 24px at 1080p, 48px at 2160p).
-        calculatedFontSize =
-          if resHeight != null then lib.max 16 ((resHeight * 32) / 1440) else 16;
+        calculatedFontSize = if resHeight != null then lib.max 16 ((resHeight * 32) / 1440) else 16;
         grubFont =
           if cfg.font != null then
             cfg.font
